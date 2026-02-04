@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta de Amor para Elisa 💖 - 7 Meses</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            background: radial-gradient(ellipse at center, #0f0f23 0%, #000 100%);
+            font-family: 'Times New Roman', serif;
+            color: white;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Animated stars and nebula */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            z-index: 1;
+        }
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+        .nebula {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255, 0, 150, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: drift 30s linear infinite;
+            z-index: 1;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        @keyframes drift {
+            0% { transform: translateX(-100px) translateY(-50px); }
+            100% { transform: translateX(100vw) translateY(50vh); }
+        }
+
+        /* Floating solar systems and comets */
+        .planet {
+            position: absolute;
+            border-radius: 50%;
+            animation: orbit 20s linear infinite;
+            z-index: 1;
+        }
+        .planet:nth-child(1) { width: 20px; height: 20px; background: #ff4500; top: 20%; left: 10%; }
+        .planet:nth-child(2) { width: 15px; height: 15px; background: #00ff7f; top: 50%; left: 80%; }
+        .planet:nth-child(3) { width: 25px; height: 25px; background: #1e90ff; top: 70%; left: 30%; }
+        .comet {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #fff;
+            border-radius: 50%;
+            animation: cometFly 15s linear infinite;
+            z-index: 1;
+        }
+        .comet::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #fff);
+            left: -50px;
+            top: 1.5px;
+        }
+        @keyframes orbit {
+            0% { transform: rotate(0deg) translateX(50px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(50px) rotate(-360deg); }
+        }
+        @keyframes cometFly {
+            0% { transform: translateX(-100vw) translateY(0); }
+            100% { transform: translateX(100vw) translateY(100vh); }
+        }
+
+        /* Floating hearts with variations */
+        .corazon {
+            position: absolute;
+            font-size: 30px;
+            animation: flotar 8s linear infinite;
+            z-index: 2;
+            opacity: 0.8;
+        }
+        .corazon:nth-child(odd) { animation-duration: 10s; }
+        .corazon:nth-child(even) { animation-duration: 12s; }
+        @keyframes flotar {
+            from { transform: translateY(100vh) scale(1) rotate(0deg); opacity: 1; }
+            to { transform: translateY(-10vh) scale(1.5) rotate(360deg); opacity: 0; }
+        }
+
+        /* Envelope to open the letter */
+        .sobre {
+            font-size: 100px;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+            z-index: 3;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 10px #ffd700);
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Password modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            display: none;
+        }
+        .modal-content {
+            background: #f4e4bc;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px #ffd700;
+            text-align: center;
+            max-width: 400px;
+            width: 90%; /* Cambié a 90% para mejor ajuste en móviles */
+        }
+        .modal-content h2 {
+            color: #8b4513;
+            font-size: 24px;
+        }
+        .modal-content input {
+            padding: 10px;
+            font-size: 18px;
+            margin: 10px 0;
+            width: 100%;
+            border: 2px solid #8b4513;
+            border-radius: 5px;
+        }
+        .modal-content button {
+            padding: 10px 20px;
+            background: #ff4500;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        /* Elegant letter */
+        .carta {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #f5f5dc;
+            padding: 40px;
+            border: 5px solid #daa520;
+            border-radius: 15px;
+            box-shadow: 0 0 30px #ffd700;
+            max-width: 600px;
+            width: 90%; /* Cambié a 90% para mejor ajuste */
+            text-align: left;
+            font-size: 20px;
+            line-height: 1.6;
+            color: #333;
+            display: none;
+            z-index: 11;
+            animation: fadeIn 1s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+        .carta .sello {
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: #dc143c;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            box-shadow: 0 0 10px #dc143c;
+        }
+        .carta p {
+            margin: 20px 0;
+        }
+        .carta .cerrar {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #daa520;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .carta { font-size: 18px; padding: 20px; }
+            .sobre { font-size: 80px; }
+            .corazon { font-size: 25px; }
+            .modal-content { padding: 20px; }
+            .modal-content h2 { font-size: 20px; }
+            .modal-content input { font-size: 16px; }
+            .modal-content button { font-size: 16px; }
+        }
+        @media (max-width: 480px) { /* Para teléfonos muy pequeños */
+            .carta { font-size: 16px; padding: 15px; width: 95%; }
+            .sobre { font-size: 60px; }
+            .corazon { font-size: 20px; }
+            .modal-content { width: 95%; padding: 15px; }
+            .modal-content h2 { font-size: 18px; }
+            .modal-content input { font-size: 14px; }
+            .modal-content button { font-size: 14px; padding: 8px 15px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Galactic background -->
+    <div class="stars">
+        <div class="star" style="width: 2px; height: 2px; top: 10%; left: 20%;"></div>
+        <div class="star" style="width: 3px; height: 3px; top: 30%; left: 50%;"></div>
+        <div class="star" style="width: 1px; height: 1px; top: 60%; left: 80%;"></div>
+        <div class="star" style="width: 2px; height: 2px; top: 80%; left: 10%;"></div>
+        <div class="star" style="width: 4px; height: 4px; top: 40%; left: 70%;"></div>
+        <div class="star" style="width: 1px; height: 1px; top: 20%; left: 90%;"></div>
+        <div class="nebula" style="top: 10%; left: 20%;"></div>
+        <div class="nebula" style="top: 60%; left: 50%;"></div>
+    </div>
+    <div class="planet"></div>
+    <div class="planet"></div>
+    <div class="planet"></div>
+    <div class="comet" style="top: 20%; animation-delay: 0s;"></div>
+    <div class="comet" style="top: 60%; animation-delay: 5s;"></div>
+
+    <!-- Floating hearts -->
+    <div class="corazon" style="left: 10%; animation-delay: 0s;">❤️</div>
+    <div class="corazon" style="left: 30%; animation-delay: 2s;">💖</div>
+    <div class="corazon" style="left: 50%; animation-delay: 4s;">💕</div>
+    <div class="corazon" style="left: 70%; animation-delay: 6s;">❤️</div>
+    <div class="corazon" style="left: 90%; animation-delay: 8s;">💖</div>
+    <div class="corazon" style="left: 20%; animation-delay: 1s;">💗</div>
+    <div class="corazon" style="left: 40%; animation-delay: 3s;">💓</div>
+    <div class="corazon" style="left: 60%; animation-delay: 5s;">💘</div>
+    <div class="corazon" style="left: 80%; animation-delay: 7s;">💝</div>
+
+    <!-- Envelope to open -->
+    <div class="sobre" onclick="abrirModal()">✉️</div>
+    <p style="font-size: 18px; z-index: 3;">Haz clic en el sobre para leer la carta de nuestros 7 meses 💖</p>
+
+    <!-- Password modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h2>La contraseña es el día que nos hicimos novios</h2>
+            <input type="text" id="password" placeholder="Ingresa la contraseña">
+            <button onclick="verificarPassword()">Abrir Carta</button>
+        </div>
+    </div>
+
+    <!-- Letter -->
+    <div class="carta" id="carta">
+        <div class="sello"></div>
+        <button class="cerrar" onclick="cerrarCarta()">✕</button>
+       <!-- ESPACIO PARA TU CARTA PERSONALIZADA: Reemplaza este párrafo con tu mensaje. Puedes agregar más <p> si quieres. -->
+<p>Mi princesa hermosa y guapísima 💖, el amor de mi vida, mi chiquis triquis, mi cariño mío, mi cariño hermosa, mi bb divina, mi mujer hermosa... te amoooooooooooooooooooooooooooooo ❤️😍</p>
+
+<p>Estos 7 meses juntos han sido el regalo más grande que la vida me ha dado. Desde ese primer día en que nos conocimos, mi mundo cambió por completo. Recuerdo cada sonrisa tuya, cada abrazo que me hacía sentir en casa, y esos momentos inolvidables donde nos juntabamos en el pasillo del colegio. Tú eres mi refugio, mi alegría infinita, y sin ti, nada tendría sentido. Gracias por estar conmigo, por amarme con todo tu corazón y por hacerme sentir el hombre más afortunado del universo❤️❤️.</p>
+
+<p>Mirando al futuro, mi amor, quiero hacer tantas cosas contigo. Imagino viajes por el mundo: caminar de la mano por playas con un hermoso atardecer, explorar ciudades mágicas como París, o simplemente perdernos en un bosque con una fogata y estrellas sobre nosotros. Quiero construir una vida llena de amor, de desayunos en la cama, de noches bailando en la sala, y de sueños cumplidos juntos. Quiero envejecer a tu lado, viendo cómo crecemos, aprendemos y nos amamos más cada día. Tú eres mi todo, Elisa❤️❤️❤️, y no puedo esperar por todo lo que vendrá: una casa llena de amor, quizás una familia algún día, y siempre, siempre, tú y yo contra el mundo.</p>
+
+<p>Eres mi luz en la oscuridad, mi razón para sonreír, y te amo más de lo que las palabras pueden decir. ¡Felices 7 meses, mi amor hermosa! Te amo muchísimo pero muchísisisiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiisimo más ❤️💕. Tú eres mi galaxia entera, y juntos brillaremos para siempre y por siempre. 😘💖</p>
+<!-- FIN DEL ESPACIO PARA TU CARTA -->
+    </div>
+
+    <script>
+        function abrirModal() {
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        function verificarPassword() {
+            const password = document.getElementById('password').value;
+            if (password === '4/7/2025') {
+                document.getElementById('modal').style.display = 'none';
+                document.getElementById('carta').style.display = 'block';
+            } else {
+                alert('Contraseña incorrecta. ¡Piensa en nuestro día especial! 💕💕');
+            }
+        }
+
+        function cerrarCarta() {
+            document.getElementById('carta').style.display = 'none';
+        }
+
+        // Generate additional random floating hearts with variations
+        const emojis = ['❤️', '💖', '💕', '💗', '💓', '💘', '💝'];
+        setInterval(() => {
+            const corazon = document.createElement('div');
+            corazon.className = 'corazon';
+            corazon.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+            corazon.style.left = Math.random() * 100 + 'vw';
+            corazon.style.fontSize = (20 + Math.random() * 20) + 'px';
+            corazon.style.animationDuration = (6 + Math.random() * 6) + 's';
+            document.body.appendChild(corazon);
+            setTimeout(() => corazon.remove(), 15000);
+        }, 500);
+    </script>
+</body>
+</html>
